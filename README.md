@@ -1,4 +1,4 @@
-# kras-mutations-colorectal-cancer
+# kras-mutations-colorectal-cancer (Exploratory study)
 # Exploratory Bioinformatics Analysis of KRAS Mutations in Colorectal Cancer
 
 ## Project Overview
