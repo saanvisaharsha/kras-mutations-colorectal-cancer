@@ -1,78 +1,138 @@
 # kras-mutations-colorectal-cancer (Exploratory study)
 # Exploratory Bioinformatics Analysis of KRAS Mutations in Colorectal Cancer
 
-## Project Overview
-
-This project explores the distribution of KRAS mutations in colorectal cancer using publicly available genomic and clinical data from cBioPortal.
-
-The analysis focuses on identifying frequently occurring KRAS protein variants, examining the amino-acid positions affected by mutations and exploring the association between KRAS alteration status and overall survival.
-
-This project uses secondary data analysis and does not involve machine-learning model development or original laboratory experiments.
-
-## Dataset
-
-- **Source:** cBioPortal for Cancer Genomics
-- **Study:** Metastatic Colorectal Cancer (MSK, Cancer Cell 2018)
-- **Study ID:** `crc_msk_2017`
-- **Original publication:** Yaeger et al. (2018)
-
-[View the dataset on cBioPortal](https://www.cbioportal.org/study?id=crc_msk_2017)
-
-## Objectives
-
-1. Examine the distribution of KRAS protein variants.
-2. Identify the most frequently observed mutations.
-3. Analyse the distribution of mutations across amino-acid positions.
-4. Explore the relationship between KRAS alteration status and overall survival.
-5. Understand how public genomic datasets can be used for exploratory cancer research.
-
-## Methodology
-
-The project involved the following steps:
-
-1. Selection of the colorectal cancer study from cBioPortal.
-2. Examination of the available KRAS mutation records.
-3. Analysis of protein variant frequencies.
-4. Grouping of mutations according to affected amino-acid positions.
-5. Examination of available clinical characteristics.
-6. Comparison of overall survival between KRAS-altered and unaltered groups using Kaplan–Meier analysis.
-
-## Key Findings
-
-- Analysed **504 KRAS mutation records**.
-- Identified **31 distinct protein changes**.
-- G12D, G12V and G13D were the three most frequently observed variants.
-- Amino-acid positions 12 and 13 accounted for approximately **82.94%** of mutation records.
-- Median overall survival was 59.93 months in the KRAS-altered group and 78.73 months in the unaltered group.
-- The observed survival difference was statistically significant (log-rank p = 0.0116).
-
-These findings describe the selected dataset and should not be interpreted as evidence of a causal relationship between KRAS mutations and survival.
-
-## Tools and Platforms
-
-- cBioPortal
-- Apple Numbers
-- Kaplan–Meier survival analysis
-- Microsoft-compatible spreadsheet analysis
-
-## Project Type
-
-Exploratory bioinformatics project based on secondary analysis of publicly available genomic and clinical data.
-
-## Limitations
-
-- The analysis relies on an existing cancer dataset.
-- Mutation records are not equivalent to unique patients.
-- Clinical information was not available for every patient.
-- Survival associations are observational and do not establish causation.
-- No machine-learning model or predictive system was developed.
-
-## References
-
-1. Yaeger R, et al. Clinical sequencing defines the genomic landscape of metastatic colorectal cancer. *Cancer Cell*. 2018;33(1):125–136.e3. doi:10.1016/j.ccell.2017.12.004.
-2. Cerami E, et al. The cBio cancer genomics portal: an open platform for exploring multidimensional cancer genomics data. *Cancer Discovery*. 2012;2(5):401–404.
-3. Gao J, et al. Integrative analysis of complex cancer genomics and clinical profiles using the cBioPortal. *Science Signaling*. 2013;6(269):pl1.
 
 ---
 
 *This project was undertaken as an independent learning exercise to explore the application of bioinformatics in cancer genomics.*
+# KRAS Mutations in Colorectal Cancer
+
+### An exploratory computational analysis of KRAS mutation patterns, clinical characteristics, and survival outcomes in colorectal cancer.
+
+## Overview
+
+This project investigates the distribution of KRAS mutations in colorectal cancer using publicly available cancer genomics data from cBioPortal.
+
+The analysis explores frequently observed KRAS variants, amino-acid mutation positions, clinical characteristics, database-based mutation annotations, overall survival, and the association between KRAS variant categories and microsatellite instability (MSI) status.
+
+The project was conducted using Python and statistical analysis techniques in Google Colab.
+
+## Objectives
+
+- Identify the most frequently observed KRAS protein variants.
+- Examine the distribution of mutations across amino-acid positions.
+- Explore clinical and demographic characteristics of the study cohort.
+- Examine database-based functional and oncogenic annotations.
+- Investigate overall survival using Kaplan–Meier analysis.
+- Explore differences in survival distributions across common KRAS variants.
+- Evaluate the association between KRAS variant categories and MSI status.
+
+## Dataset
+
+**Source:** cBioPortal  
+**Study:** Metastatic Colorectal Cancer (MSK, Cancer Cell 2018)  
+**Study identifier:** `crc_msk_2017`
+
+The mutation dataset contained 504 KRAS mutation records representing 495 unique samples and 486 unique patients.
+
+This is a retrospective analysis of existing genomic and clinical data. No original sequencing or laboratory experiments were performed.
+
+## Methodology
+
+The analysis was conducted in Python using:
+
+- Pandas and NumPy for data processing.
+- Matplotlib for data visualisation.
+- SciPy for statistical testing.
+- Lifelines for survival analysis.
+
+The workflow included:
+
+1. Data loading and preprocessing.
+2. Mutation frequency and amino-acid position analysis.
+3. Clinical characteristic exploration.
+4. OncoKB and other database annotation analysis.
+5. Kaplan–Meier overall survival analysis.
+6. Variant-specific survival comparisons.
+7. Patient-level MSI association analysis.
+
+## Key Findings
+
+### 1. KRAS mutation distribution
+
+- 504 mutation records were analysed.
+- 31 distinct KRAS protein changes were identified.
+- G12D, G12V, and G13D were the three most frequently observed variants.
+- Together, these accounted for approximately 65.08% of mutation records.
+- Amino-acid positions 12 and 13 accounted for approximately 82.94% of mutation records.
+
+### 2. Mutation annotation
+
+Based on OncoKB classifications in the dataset:
+
+- Oncogenic: 478 records (94.84%).
+- Likely Oncogenic: 22 records (4.37%).
+- Likely Neutral: 3 records (0.60%).
+- Inconclusive: 1 record (0.20%).
+
+These are database annotations and should not be interpreted as independent experimental validation.
+
+### 3. Survival analysis
+
+The overall patient-level Kaplan–Meier analysis included 439 patients with available survival times.
+
+- Observed events: 160.
+- Censored observations: 279.
+- Estimated median overall survival: 59.93 months.
+
+A comparison of the seven most common single-variant patient groups found no statistically significant difference in survival distributions (log-rank p = 0.69).
+
+### 4. KRAS variants and MSI status
+
+A patient-level analysis included 290 patients with one recorded KRAS variant and one recorded MSI status.
+
+A Monte Carlo chi-square test using 100,000 resamples identified a statistically significant association between KRAS variant category and MSI status:
+
+- Chi-square statistic: 15.1989.
+- Monte Carlo p-value: 0.02038.
+
+This indicates an association in the analysed cohort, not a causal relationship.
+
+## Repository Structure
+
+```text
+KRAS-Mutations-Colorectal-Cancer/
+│
+├── notebook/
+│   └── KRAS_analysis.ipynb
+│
+├── figures/
+│   ├── KRAS_top7_variants.png
+│   ├── KRAS_position_distribution.png
+│   └── KRAS_overall_survival.png
+│
+├── results/
+│   └── KRAS_variant_annotation_summary.csv
+│
+└── README.md
+```
+
+## Limitations
+
+- The analysis relies on an existing retrospective dataset.
+- Some clinical variables contain missing observations.
+- Repeated samples and mutation records require careful handling of patient-level observations.
+- Survival comparisons are observational and do not establish causation.
+- Smaller variant groups have limited sample sizes.
+- Database annotations are dependent on the available annotation resources.
+- MSI association findings should be interpreted within the limitations of the study cohort.
+
+## Scope of the Project
+
+This project represents an independent computational analysis of publicly available cancer genomics data. It is intended for educational and exploratory research purposes and does not establish clinical predictions or treatment recommendations.
+
+## Tools and Technologies
+
+Python | Google Colab | Pandas | NumPy | Matplotlib | SciPy | Lifelines | cBioPortal
+
+
