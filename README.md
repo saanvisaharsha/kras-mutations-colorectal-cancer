@@ -1,13 +1,7 @@
-# kras-mutations-colorectal-cancer (Exploratory study)
-# Exploratory Bioinformatics Analysis of KRAS Mutations in Colorectal Cancer
 
-
----
-
-*This project was undertaken as an independent learning exercise to explore the application of bioinformatics in cancer genomics.*
 # KRAS Mutations in Colorectal Cancer
 
-### An exploratory computational analysis of KRAS mutation patterns, clinical characteristics, and survival outcomes in colorectal cancer.
+### An computational analysis of KRAS mutation patterns, clinical characteristics, and survival outcomes in colorectal cancer.
 
 ## Overview
 
